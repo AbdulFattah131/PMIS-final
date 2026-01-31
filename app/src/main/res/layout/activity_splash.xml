@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ECEEF3"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="16dp">
+
+        <!-- Logo -->
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/ic_logo"
+            android:contentDescription="@string/app_logo_desc"
+            android:layout_marginBottom="32dp"
+            android:scaleType="centerInside" />
+
+        <!-- Primary Button -->
+        <Button
+            android:id="@+id/btn_enter_app"
+            android:layout_width="220dp"
+            android:layout_height="48dp"
+            android:text="Enter Dashboard"
+            android:textAllCaps="false"
+            android:backgroundTint="#3B3B98"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="16dp"
+            android:elevation="4dp" />
+
+        <!-- Supporting Line -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AI-driven Personal Management System for Tasks, Health, and Smart Insights."
+            android:textSize="14sp"
+            android:textColor="#7B7B7B"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp" />
+
+    </LinearLayout>
+
+</FrameLayout>

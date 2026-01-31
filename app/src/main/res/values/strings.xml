@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">pmis_android_studio</string>
+    <string name="hello_message">Hello Fattah!</string>
+    <string name="app_logo_desc">App Logo</string>
+    <string name="default_web_client_id">1:688235991611:android:df32aad3da5c0bc8a7021e</string>
+
+</resources>

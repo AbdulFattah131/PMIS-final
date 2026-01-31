@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "688235991611",
+    "project_id": "pmis-fcfa6",
+    "storage_bucket": "pmis-fcfa6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:688235991611:android:df32aad3da5c0bc8a7021e",
+        "android_client_info": {
+          "package_name": "com.example.pmis_android_studio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbXsZrW9DSrhnUiT77LrVYVjuN18znfJY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
