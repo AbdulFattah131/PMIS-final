@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@android:color/white"
+    android:layout_marginBottom="8dp">
+
+    <TextView
+        android:id="@+id/tvWellnessDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Date"
+        android:textStyle="bold"
+        android:textColor="#333"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/tvWellnessNote"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Note"
+        android:textColor="#666"
+        android:layout_marginTop="4dp"/>
+
+    <TextView
+        android:id="@+id/tvWellnessStats"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mood / Sleep"
+        android:textColor="#777"
+        android:layout_marginTop="4dp"
+        android:textSize="12sp"/>
+
+</LinearLayout>
