@@ -3,6 +3,7 @@ package com.example.pmis_android_studio.ui.screens.settings
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
 import android.widget.Switch
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -27,15 +28,9 @@ class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
-
-        // --- Toolbar Setup ---
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
-        supportActionBar?.title = "Settings"
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        toolbar.setNavigationOnClickListener {
-            finish() // back to previous activity
-        }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true) // Show back arrow on non-main screens
 
         // --- Notification Switch ---
         switchNotifications = findViewById(R.id.switchNotifications)

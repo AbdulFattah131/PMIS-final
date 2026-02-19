@@ -3,6 +3,7 @@ package com.example.pmis_android_studio.ui.screens.profile
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -28,15 +29,10 @@ class ProfileActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profile)
-
-        // --- Toolbar Setup ---
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
-        supportActionBar?.title = "Profile"
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        toolbar.setNavigationOnClickListener {
-            finish() // back to previous activity
-        }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true) // Show back arrow on non-main screens
+        findViewById<BottomNavigationView?>(R.id.bottom_navigation)?.visibility = View.GONE
 
         // --- Views ---
         tvName = findViewById(R.id.tvName)

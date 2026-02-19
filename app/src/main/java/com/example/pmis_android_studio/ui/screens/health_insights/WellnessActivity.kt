@@ -1,11 +1,14 @@
 package com.example.pmis_android_studio.ui.screens.health_insights
 
 import android.content.Intent
+import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -26,7 +29,6 @@ import com.example.pmis_android_studio.ui.screens.settings.SettingsActivity
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-
 class WellnessActivity : AppCompatActivity() {
 
     private lateinit var rvWellness: RecyclerView
@@ -39,6 +41,14 @@ class WellnessActivity : AppCompatActivity() {
         // ---------- Toolbar setup ----------
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
+        supportActionBar?.title = "Wellness"
+        supportActionBar?.setDisplayHomeAsUpEnabled(false) // No back arrow on main screens
+        // Set Montserrat font for toolbar title
+        val toolbarTitle = toolbar.getChildAt(0)
+        if (toolbarTitle is TextView) {
+            val montserrat = ResourcesCompat.getFont(this, R.font.montserrat_bold)
+            toolbarTitle.typeface = montserrat
+        }
 
         // RecyclerView setup
         rvWellness = findViewById(R.id.rvWellnessEntries)
@@ -56,21 +66,33 @@ class WellnessActivity : AppCompatActivity() {
         }
 
         // ---------- Quick Action Buttons ----------
-        findViewById<MaterialButton>(R.id.btnLogWellness).setOnClickListener {
-            // open the LogWellnessActivity to record a wellness entry
+        val montserrat = ResourcesCompat.getFont(this, R.font.montserrat_bold)
+        val btnLogWellness = findViewById<MaterialButton>(R.id.btnLogWellness)
+        val btnAddTask = findViewById<MaterialButton>(R.id.btnAddTask)
+        val btnLogExpense = findViewById<MaterialButton>(R.id.btnLogExpense)
+        btnLogWellness.typeface = montserrat
+        btnAddTask.typeface = montserrat
+        btnLogExpense.typeface = montserrat
+        btnLogWellness.setOnClickListener {
             startActivity(Intent(this, LogWellnessActivity::class.java))
         }
-        findViewById<MaterialButton>(R.id.btnAddTask).setOnClickListener {
-            startActivity(Intent(this, TasksActivity::class.java)) // example action
+        btnAddTask.setOnClickListener {
+            startActivity(Intent(this, TasksActivity::class.java))
         }
-        findViewById<MaterialButton>(R.id.btnLogExpense).setOnClickListener {
-            startActivity(Intent(this, FinanceActivity::class.java)) // example action
+        btnLogExpense.setOnClickListener {
+            startActivity(Intent(this, FinanceActivity::class.java))
         }
 
         // ---------- Bottom Navigation ----------
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_navigation)
         bottomNav.selectedItemId = R.id.nav_wellness
-
+        // Set Montserrat font for bottom nav items
+        for (i in 0 until bottomNav.menu.size()) {
+            val menuItem = bottomNav.menu.getItem(i)
+            val spanString = android.text.SpannableString(menuItem.title)
+            spanString.setSpan(android.text.style.TypefaceSpan("sans-serif-medium"), 0, spanString.length, 0)
+            menuItem.title = spanString
+        }
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_dashboard -> {
@@ -97,7 +119,7 @@ class WellnessActivity : AppCompatActivity() {
 
     // ---------- Inflate Toolbar menu ----------
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.menu_global, menu) // use your menu_global.xml
+        menuInflater.inflate(R.menu.menu_global, menu)
         return true
     }
 
@@ -105,30 +127,40 @@ class WellnessActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when(item.itemId){
             R.id.menu_main -> {
-                startActivity(Intent(this, MainActivity::class.java))
+                openMainScreen(MainActivity::class.java)
                 true
             }
             R.id.menu_analytics -> {
-                startActivity(Intent(this, AnalyticsActivity::class.java))
+                openMainScreen(AnalyticsActivity::class.java)
                 true
             }
             R.id.menu_profile -> {
-                startActivity(Intent(this, ProfileActivity::class.java))
+                openNonMainScreen(ProfileActivity::class.java)
                 true
             }
             R.id.menu_settings -> {
-                startActivity(Intent(this, SettingsActivity::class.java))
+                openNonMainScreen(SettingsActivity::class.java)
                 true
             }
             R.id.menu_login -> {
-                startActivity(Intent(this, LoginActivity::class.java))
+                openNonMainScreen(LoginActivity::class.java)
                 true
             }
             R.id.menu_details -> {
-                startActivity(Intent(this, DetailsActivity::class.java))
+                openNonMainScreen(DetailsActivity::class.java)
                 true
             }
             else -> super.onOptionsItemSelected(item)
         }
+    }
+    private fun openMainScreen(activityClass: Class<*>) {
+        val intent = Intent(this, activityClass)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+        startActivity(intent)
+        finish()
+    }
+    private fun openNonMainScreen(activityClass: Class<*>) {
+        val intent = Intent(this, activityClass)
+        startActivity(intent)
     }
 }

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.Gravity
+import android.view.MenuItem
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
@@ -13,10 +14,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.pmis_android_studio.R
 import com.example.pmis_android_studio.data.models.AiRequestModel
 import com.example.pmis_android_studio.data.storage.DatabaseProvider
-import com.example.pmis_android_studio.ui.screens.productivity.FinanceActivity
-import com.example.pmis_android_studio.ui.screens.productivity.TasksActivity
-import com.example.pmis_android_studio.ui.screens.health_insights.WellnessActivity
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.example.pmis_android_studio.network.ApiClient
+import com.example.pmis_android_studio.network.OpenAiApi
+import com.example.pmis_android_studio.BuildConfig
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -40,6 +43,7 @@ class AIAssistantActivity : AppCompatActivity() {
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
         supportActionBar?.title = "AI Assistant"
+        supportActionBar?.setDisplayHomeAsUpEnabled(false) // No back arrow on main screens
 
         val spChatMessages = findViewById<LinearLayout>(R.id.spChatMessages)
         val txtUserInput = findViewById<EditText>(R.id.txtUserInput)
@@ -72,52 +76,32 @@ class AIAssistantActivity : AppCompatActivity() {
     }
 
     private fun askAI(query: String, container: LinearLayout, scroll: ScrollView) {
-        // 1. Use 10.0.2.2 to talk to your Desktop Node.js server from the Emulator
-        // Replace 5000 with your actual Node.js port
-        val url = "http://10.0.2.2:5000/api/ai/chat"
-
-        // 2. Build the JSON exactly how your Node.js expects it (e.g., "prompt" or "message")
-        val json = JSONObject().apply {
-            put("prompt", query)
-        }
-
-        val body = RequestBody.create("application/json".toMediaType(), json.toString())
-
-        val request = Request.Builder()
+        val url = "http://10.0.2.2:5000/chat" // Use backend proxy
+        val json = org.json.JSONObject().apply { put("prompt", query) }
+        val body = okhttp3.RequestBody.create("application/json".toMediaType(), json.toString())
+        val request = okhttp3.Request.Builder()
             .url(url)
             .post(body)
             .build()
-
-        // 3. Enqueue handles the background thread automatically
-        client.newCall(request).enqueue(object : Callback {
-            override fun onFailure(call: Call, e: IOException) {
+        client.newCall(request).enqueue(object : okhttp3.Callback {
+            override fun onFailure(call: okhttp3.Call, e: java.io.IOException) {
                 runOnUiThread {
-                    addMessage(container, "Error: Cannot connect to server. Is Node.js running?", false)
+                    addMessage(container, "Error: Cannot connect to AI backend.", false)
                 }
             }
-
-            override fun onResponse(call: Call, response: Response) {
+            override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) {
                 response.use {
                     val responseData = it.body?.string() ?: ""
-
-                    if (!it.isSuccessful) {
+                    try {
+                        val jsonObject = org.json.JSONObject(responseData)
+                        val aiResponse = jsonObject.optString("reply", "No response field found")
                         runOnUiThread {
-                            addMessage(container, "Server Error: ${it.code}", false)
+                            addMessage(container, aiResponse, false)
+                            scroll.post { scroll.fullScroll(ScrollView.FOCUS_DOWN) }
+                            saveToHistory(query, aiResponse)
                         }
-                    } else {
-                        try {
-                            // 4. Extract the reply from your Node.js response JSON
-                            val jsonObject = JSONObject(responseData)
-                            val aiResponse = jsonObject.optString("reply", "No response field found")
-
-                            runOnUiThread {
-                                addMessage(container, aiResponse, false)
-                                scroll.post { scroll.fullScroll(ScrollView.FOCUS_DOWN) }
-                                saveToHistory(query, aiResponse)
-                            }
-                        } catch (e: Exception) {
-                            runOnUiThread { addMessage(container, "JSON Parse Error", false) }
-                        }
+                    } catch (e: Exception) {
+                        runOnUiThread { addMessage(container, "JSON Parse Error", false) }
                     }
                 }
             }
@@ -151,5 +135,46 @@ class AIAssistantActivity : AppCompatActivity() {
         }
         textView.layoutParams = params
         container.addView(textView)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when(item.itemId){
+            R.id.menu_main -> {
+                openMainScreen(com.example.pmis_android_studio.MainActivity::class.java)
+                true
+            }
+            R.id.menu_analytics -> {
+                openMainScreen(com.example.pmis_android_studio.ui.screens.health_insights.AnalyticsActivity::class.java)
+                true
+            }
+            R.id.menu_profile -> {
+                openNonMainScreen(com.example.pmis_android_studio.ui.screens.profile.ProfileActivity::class.java)
+                true
+            }
+            R.id.menu_settings -> {
+                openNonMainScreen(com.example.pmis_android_studio.ui.screens.settings.SettingsActivity::class.java)
+                true
+            }
+            R.id.menu_login -> {
+                openNonMainScreen(com.example.pmis_android_studio.login.LoginActivity::class.java)
+                true
+            }
+            R.id.menu_details -> {
+                openNonMainScreen(com.example.pmis_android_studio.ui.screens.details.DetailsActivity::class.java)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    private fun openMainScreen(activityClass: Class<*>) {
+        val intent = Intent(this, activityClass)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+        startActivity(intent)
+        finish()
+    }
+    private fun openNonMainScreen(activityClass: Class<*>) {
+        val intent = Intent(this, activityClass)
+        startActivity(intent)
     }
 }

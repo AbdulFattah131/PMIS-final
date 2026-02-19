@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.example.pmis_android_studio.R
 import com.example.pmis_android_studio.ui.screens.health_insights.AnalyticsActivity
@@ -16,11 +17,17 @@ import com.example.pmis_android_studio.ui.screens.profile.ProfileActivity
 import com.example.pmis_android_studio.ui.screens.settings.SettingsActivity
 import com.example.pmis_android_studio.login.LoginActivity
 import com.example.pmis_android_studio.ui.screens.home.DashboardActivity
-
-
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class DetailsActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_details)
+        val toolbar = findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true) // Show back arrow on non-main screens
+    }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.menu_global, menu)

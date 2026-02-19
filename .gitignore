@@ -16,3 +16,11 @@ local.properties
 # Ignore API Keys and JSON credentials
 **/assets/my_key.json
 **/secrets.xml
+# Node.js backend
+ai-backend/node_modules/
+ai-backend/.env
+ai-backend/.env.*
+ai-backend/npm-debug.log
+ai-backend/yarn-error.log
+ai-backend/package-lock.json
+ai-backend/.DS_Store
