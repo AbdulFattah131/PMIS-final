@@ -18,7 +18,6 @@ fun getAIResponse(prompt: String, onResult: (String) -> Unit) {
 
     val request = Request.Builder()
         .url("https://api.openai.com/v1/chat/completions")
-        .addHeader("Authorization", "Bearer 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")
         .post(body)
         .build()
 

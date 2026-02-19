@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Ignore API Keys and JSON credentials
+**/assets/my_key.json
+**/secrets.xml
