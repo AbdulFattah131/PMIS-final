@@ -1,9 +1,29 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <!-- Always visible icon (optional) -->
     <item
         android:id="@+id/menu_dashboard"
         android:icon="@drawable/ic_dashboard"
         android:title="Dashboard"
         app:showAsAction="always"/>
+
+    <!-- These go into the three-dot menu -->
+    <item
+        android:id="@+id/menu_profile"
+        android:title="Profile"
+        android:icon="@drawable/ic_person"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/menu_settings"
+        android:title="Settings"
+        android:icon="@drawable/ic_settings"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/menu_details"
+        android:title="Details"
+        android:icon="@drawable/ic_details"
+        app:showAsAction="never"/>
 </menu>

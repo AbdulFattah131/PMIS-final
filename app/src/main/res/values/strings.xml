@@ -1,7 +1,66 @@
 <resources>
-    <string name="app_name">pmis_android_studio</string>
+    <string name="app_name">KeepDesk-AI</string>
     <string name="hello_message">Hello Fattah!</string>
     <string name="app_logo_desc">App Logo</string>
     <string name="default_web_client_id">1:688235991611:android:df32aad3da5c0bc8a7021e</string>
 
+    <!-- Finance strings -->
+    <string name="finance_title">Finance Tracker</string>
+    <string name="finance_subtitle">Manage your income, expenses, and goals</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="add_income">Add Income</string>
+    <string name="add_expense">Add Expense</string>
+    <string name="set_goal">Set Goal</string>
+    <string name="recent_transactions">Recent Transactions</string>
+    <string name="amount_hint">Amount</string>
+    <string name="category_hint">Category (optional)</string>
+    <string name="invalid_amount">Invalid amount</string>
+    <string name="income_added">Income added</string>
+    <string name="failed_add_income">Failed to add income</string>
+    <string name="empty_transactions">No transactions yet. Add income or expense to get started.</string>
+
+    <!-- Tasks -->
+    <string name="task_management">Task Management</string>
+    <string name="task_subtitle">Organize and track your tasks efficiently</string>
+    <string name="priority">Priority</string>
+    <string name="status">Status</string>
+    <string name="add_task">Add Task</string>
+    <string name="complete_task">Complete Task</string>
+    <string name="delete_task">Delete Task</string>
+    <string name="total_tasks">Total Tasks</string>
+    <string name="active_tasks">Active Tasks</string>
+    <string name="completed_tasks">Completed Tasks</string>
+    <string name="created_label">Created: %1$s</string>
+    <string name="empty_tasks">No tasks yet. Add your first task.</string>
+
+    <!-- Dashboard and General -->
+    <string name="greeting">Good Evening</string>
+    <string name="personal_overview">Here\'s your personal overview for Sunday October 6</string>
+    <string name="tasks_today">Tasks Today</string>
+    <string name="tasks_count">12 Tasks</string>
+    <string name="monthly_budget">Monthly Budget</string>
+    <string name="budget_amount">$1,200 / $2,000</string>
+    <string name="smart_suggestions">Smart Suggestions</string>
+    <string name="focus_high_priority">Focus on High-Priority Tasks</string>
+    <string name="review_pending_approvals">Review Pending Approvals</string>
+    <string name="prepare_tomorrow_agenda">Prepare Tomorrow\'s Agenda</string>
+    <string name="card_4_text">Card 4 Text</string>
+    <string name="log_expense">Log Expense</string>
+    <string name="log_wellness">Log Wellness</string>
+    <string name="log_sleep">Log Sleep</string>
+    <string name="log_water">Log Water</string>
+    <string name="log_steps">Log Steps</string>
+    <string name="recent_wellness_entries">Recent Wellness Entries</string>
+    <string name="analytics_insights">Analytics Insights</string>
+    <string name="track_progress">Track your progress across all modules</string>
+    <string name="view_tasks">View Tasks</string>
+    <string name="monthly_balance">Monthly Balance</string>
+    <string name="wellness_score">Wellness Score</string>
+    <string name="add_analytics">Add Analytics</string>
+    <string name="ai_suggestions">• Focus on High-Priority Tasks</string>
+    <string name="ai_meetings">• Review Upcoming Meetings</string>
+    <string name="ai_communications">• Check Team Communications</string>
+    <string name="ai_work_sessions">• Plan Your Work Sessions</string>
+    <string name="type_command">Type your command...</string>
+    <string name="send">Send</string>
 </resources>

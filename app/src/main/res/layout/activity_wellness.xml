@@ -1,17 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#ECEEF3"
-    android:padding="24dp">
+    android:background="#ECEEF3">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="#a68aff"
+        android:elevation="4dp"
+        app:title="KeepDeskAI"
+        app:titleTextColor="#FFFFFF"
+        app:popupTheme="@style/CustomPopupTheme"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
     <!-- Scrollable Content -->
     <ScrollView
         android:id="@+id/scrollWellness"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -19,7 +34,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <!-- Greeting -->
             <TextView
@@ -29,8 +45,7 @@
                 android:text="Good Evening"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                android:textColor="#333333"
-                android:layout_marginBottom="8dp"/>
+                android:textColor="#333333"/>
 
             <TextView
                 android:id="@+id/tvOverviewWellness"
@@ -39,24 +54,54 @@
                 android:text="Here's your wellness overview for today"
                 android:textSize="14sp"
                 android:textColor="#666666"
-                android:layout_marginBottom="24dp"/>
+                android:layout_marginBottom="16dp"/>
 
-            <!-- Wellness Toggle Button -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnToggleWellness"
-                android:layout_width="180dp"
-                android:layout_height="40dp"
-                android:text="Wellness"
-                android:textSize="14sp"
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
                 android:layout_marginBottom="24dp"
-                android:backgroundTint="#E0E0E0"
-                android:textColor="#333333"
-                app:cornerRadius="13dp"/>
+                android:weightSum="3">
 
-            <!-- Wellness Stats Cards -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLogWellness"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="Log Wellness"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#3B3B98"
+                    app:cornerRadius="14dp"
+                    android:layout_marginEnd="6dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddTask"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="Add Task"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#3B3B98"
+                    app:cornerRadius="14dp"
+                    android:layout_marginEnd="6dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLogExpense"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="Log Expense"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#3B3B98"
+                    app:cornerRadius="14dp"/>
+            </LinearLayout>
+
+            <!-- Wellness Stats -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
+                android:layout_height="180dp"
                 android:scrollbars="none"
                 android:layout_marginBottom="24dp">
 
@@ -67,10 +112,10 @@
 
                     <!-- Sleep Card -->
                     <androidx.cardview.widget.CardView
-                        android:layout_width="175dp"
-                        android:layout_height="150dp"
+                        android:layout_width="170dp"
+                        android:layout_height="match_parent"
                         android:layout_marginEnd="16dp"
-                        app:cardCornerRadius="15dp"
+                        app:cardCornerRadius="14dp"
                         app:cardElevation="4dp"
                         app:cardBackgroundColor="@android:color/white">
 
@@ -81,38 +126,36 @@
                             android:padding="12dp">
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
                                 android:text="Sleep"
                                 android:textStyle="bold"
-                                android:textSize="14sp"
-                                android:textColor="#333333"/>
+                                android:textColor="#333"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
 
                             <ProgressBar
                                 style="@android:style/Widget.ProgressBar.Horizontal"
                                 android:layout_width="match_parent"
-                                android:layout_height="12dp"
+                                android:layout_height="10dp"
                                 android:layout_marginTop="12dp"
-                                android:progress="75"
-                                android:progressTint="#3B3B98"
-                                android:backgroundTint="#DDDDDD"/>
+                                android:progress="5"
+                                android:progressTint="#3B3B98"/>
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="6.5 hours"
+                                android:text="0 hours"
                                 android:textSize="12sp"
-                                android:textColor="#777777"
-                                android:layout_marginTop="8dp"/>
+                                android:textColor="#777"
+                                android:layout_marginTop="8dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Water Intake Card -->
+                    <!-- Water Card -->
                     <androidx.cardview.widget.CardView
-                        android:layout_width="175dp"
-                        android:layout_height="150dp"
+                        android:layout_width="170dp"
+                        android:layout_height="match_parent"
                         android:layout_marginEnd="16dp"
-                        app:cardCornerRadius="15dp"
+                        app:cardCornerRadius="14dp"
                         app:cardElevation="4dp"
                         app:cardBackgroundColor="@android:color/white">
 
@@ -123,131 +166,53 @@
                             android:padding="12dp">
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
                                 android:text="Water Intake"
                                 android:textStyle="bold"
-                                android:textSize="14sp"
-                                android:textColor="#333333"/>
+                                android:textColor="#333"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
 
                             <ProgressBar
                                 style="@android:style/Widget.ProgressBar.Horizontal"
                                 android:layout_width="match_parent"
-                                android:layout_height="12dp"
+                                android:layout_height="10dp"
                                 android:layout_marginTop="12dp"
-                                android:progress="60"
-                                android:progressTint="#3B3B98"
-                                android:backgroundTint="#DDDDDD"/>
+                                android:progress="6"
+                                android:progressTint="#3B3B98"/>
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="1.5L / 2L"
+                                android:text="0L / 0L"
                                 android:textSize="12sp"
-                                android:textColor="#777777"
-                                android:layout_marginTop="8dp"/>
-                        </LinearLayout>
-                    </androidx.cardview.widget.CardView>
-
-                    <!-- Steps Card -->
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="175dp"
-                        android:layout_height="150dp"
-                        app:cardCornerRadius="15dp"
-                        app:cardElevation="4dp"
-                        app:cardBackgroundColor="@android:color/white">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:orientation="vertical"
-                            android:padding="12dp">
-
-                            <TextView
+                                android:textColor="#777"
+                                android:layout_marginTop="8dp"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Steps"
-                                android:textStyle="bold"
-                                android:textSize="14sp"
-                                android:textColor="#333333"/>
-
-                            <ProgressBar
-                                style="@android:style/Widget.ProgressBar.Horizontal"
-                                android:layout_width="match_parent"
-                                android:layout_height="12dp"
-                                android:layout_marginTop="12dp"
-                                android:progress="50"
-                                android:progressTint="#3B3B98"
-                                android:backgroundTint="#DDDDDD"/>
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="5,000 / 10,000"
-                                android:textSize="12sp"
-                                android:textColor="#777777"
-                                android:layout_marginTop="8dp"/>
+                                android:layout_height="wrap_content"/>
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <!-- Quick Actions -->
+            <!-- RecyclerView -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Quick Actions"
-                android:textSize="16sp"
+                android:text="Recent Wellness Entries"
                 android:textStyle="bold"
-                android:textColor="#333333"
-                android:layout_marginBottom="12dp"/>
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
 
-            <LinearLayout
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvWellnessEntries"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="3"
-                android:gravity="center"
-                android:layout_marginBottom="24dp">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLogWellness"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="56dp"
-                    android:text="Log Sleep"
-                    android:textColor="#FFFFFF"
-                    app:cornerRadius="14dp"
-                    app:backgroundTint="#3B3B98"
-                    android:layout_marginEnd="8dp"/>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAddTask"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="56dp"
-                    android:text="Log Water"
-                    android:textColor="#FFFFFF"
-                    app:cornerRadius="14dp"
-                    app:backgroundTint="#3B3B98"
-                    android:layout_marginEnd="8dp"/>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLogExpense"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="56dp"
-                    android:text="Log Steps"
-                    android:textColor="#FFFFFF"
-                    app:cornerRadius="14dp"
-                    app:backgroundTint="#3B3B98"/>
-            </LinearLayout>
+                android:nestedScrollingEnabled="false"
+                android:layout_marginBottom="16dp"/>
 
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation fixed -->
+    <!-- Bottom Navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation"
         android:layout_width="0dp"
@@ -256,4 +221,5 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

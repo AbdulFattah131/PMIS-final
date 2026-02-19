@@ -1,87 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F8F8F8">
 
-    <!-- Custom Title Bar -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:background="#3B3B98"
-        android:gravity="center">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="AI Assistant"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:textSize="16sp"/>
-    </LinearLayout>
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="#a68aff"
+        android:elevation="4dp"
+        app:title="KeepDeskAI"
+        app:titleTextColor="#FFFFFF"
+        app:popupTheme="@style/CustomPopupTheme"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Main Content -->
+    <!-- Main Content Area -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:id="@+id/mainContent"
         android:orientation="horizontal"
-        android:padding="10dp">
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="8dp"
+        android:baselineAligned="false"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <!-- Left Panel: Suggestions -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_weight="1.5"
             android:layout_height="match_parent"
+            android:layout_weight="1.5"
             android:orientation="vertical"
             android:background="#FFFFFF"
-            android:padding="10dp"
-            android:scrollbars="vertical">
+            android:padding="10dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Smart Suggestions"
+                android:text="@string/smart_suggestions"
                 android:textColor="#333333"
                 android:textStyle="bold"
-                android:layout_marginBottom="10dp"/>
+                android:layout_marginBottom="10dp"
+                android:fontFamily="@font/montserrat"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="• Focus on High-Priority Tasks"
+                android:text="@string/ai_suggestions"
                 android:textColor="#333333"
-                android:layout_marginBottom="6dp"/>
-
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/montserrat"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="• Review Upcoming Meetings"
+                android:text="@string/ai_meetings"
                 android:textColor="#333333"
-                android:layout_marginBottom="6dp"/>
-
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/montserrat"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="• Check Team Communications"
+                android:text="@string/ai_communications"
                 android:textColor="#333333"
-                android:layout_marginBottom="6dp"/>
-
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/montserrat"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="• Plan Your Work Sessions"
-                android:textColor="#333333"/>
+                android:text="@string/ai_work_sessions"
+                android:textColor="#333333"
+                android:fontFamily="@font/montserrat"/>
         </LinearLayout>
 
         <!-- Right Panel: Chat -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_weight="2.5"
             android:layout_height="match_parent"
+            android:layout_weight="2.5"
             android:orientation="vertical"
             android:background="#FFFFFF"
             android:padding="10dp">
@@ -102,6 +105,14 @@
                     android:padding="8dp"/>
             </ScrollView>
 
+            <!-- AI history list -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvAiHistory"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="8dp"
+                android:background="#FFFFFF"/>
+
             <!-- Input + Send -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -113,22 +124,58 @@
                 <EditText
                     android:id="@+id/txtUserInput"
                     android:layout_width="0dp"
-                    android:layout_weight="1"
                     android:layout_height="40dp"
-                    android:hint="Type your command..."
+                    android:layout_weight="1"
+                    android:hint="@string/type_command"
                     android:background="#E0E0E0"
                     android:textColor="#333333"
-                    android:padding="8dp"/>
+                    android:padding="8dp"
+                    android:fontFamily="@font/montserrat"
+                    android:autofillHints="username"
+                    android:inputType="text"/>
 
                 <Button
                     android:id="@+id/btnSend"
                     android:layout_width="100dp"
                     android:layout_height="40dp"
-                    android:text="Send"
+                    android:text="@string/send"
                     android:background="#3B3B98"
                     android:textColor="#FFFFFF"
-                    android:layout_marginStart="8dp"/>
+                    android:layout_marginStart="8dp"
+                    android:fontFamily="@font/montserrat"/>
             </LinearLayout>
+
+            <!-- AI Run Button & Result TextView (NEW) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRunAI"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Run AI"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#3B3B98"
+                android:textColor="#FFFFFF"
+                android:fontFamily="@font/montserrat"/>
+
+            <TextView
+                android:id="@+id/tvAIResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="AI output will appear here"
+                android:background="#EEEEEE"
+                android:textColor="#000000"
+                android:padding="8dp"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/montserrat"/>
         </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+
+    <!-- Bottom Navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav_menu"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

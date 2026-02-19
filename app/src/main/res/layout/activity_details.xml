@@ -7,6 +7,20 @@
     android:padding="16dp"
     android:background="@color/white">
 
+    <!-- Top Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="#a68aff"
+        android:elevation="4dp"
+        app:title="KeepDeskAI"
+        app:titleTextColor="#FFFFFF"
+        app:popupTheme="@style/CustomPopupTheme"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
     <!-- Page Header -->
     <TextView
         android:id="@+id/details_header"
@@ -16,7 +30,8 @@
         android:textSize="24sp"
         android:textStyle="bold"
         android:paddingBottom="12dp"
-        app:layout_constraintTop_toTopOf="parent"
+        android:textColor="#333333"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
@@ -52,10 +67,8 @@
         android:layout_height="0dp"
         android:background="@color/light_gray"
         app:layout_constraintTop_toBottomOf="@id/details_summary"
-        app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

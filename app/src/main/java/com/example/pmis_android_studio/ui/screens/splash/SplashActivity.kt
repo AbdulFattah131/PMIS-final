@@ -2,22 +2,28 @@ package com.example.pmis_android_studio.ui.screens.splash
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
+import android.os.Handler
+import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
-import com.example.pmis_android_studio.R
+import com.example.pmis_android_studio.databinding.ActivitySplashBinding
 import com.example.pmis_android_studio.ui.screens.home.DashboardActivity
 
 class SplashActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivitySplashBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_splash)
+        binding = ActivitySplashBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        val enterButton = findViewById<Button>(R.id.btn_enter_app)
-
-        enterButton.setOnClickListener {
-            startActivity(Intent(this, DashboardActivity::class.java))
-            finish()
+        binding.btnEnterApp.setOnClickListener {
+            goToDashboard()
         }
+    }
+
+    private fun goToDashboard() {
+        startActivity(Intent(this, DashboardActivity::class.java))
+        finish()
     }
 }

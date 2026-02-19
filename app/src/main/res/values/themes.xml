@@ -1,9 +1,18 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.Pmis_android_studio" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="NoAnimationTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+        <item name="android:fontFamily">@font/montserrat</item>
     </style>
-
-    <style name="Theme.Pmis_android_studio" parent="Base.Theme.Pmis_android_studio" />
+    <style name="TextAppearance.App" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:fontFamily">@font/montserrat</item>
+    </style>
+    <style name="Theme.Pmis_android_studio" parent="Base.Theme.Pmis_android_studio">
+        <item name="android:fontFamily">@font/montserrat</item>
+    </style>
 </resources>

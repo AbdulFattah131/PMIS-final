@@ -1,32 +1,28 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@drawable/ic_dashboard"
+        android:title="Dashboard" />
+
+    <item
         android:id="@+id/nav_tasks"
-        android:title="Tasks"
         android:icon="@drawable/ic_tasks"
-        android:checkable="true"/>
+        android:title="Tasks" />
 
     <item
         android:id="@+id/nav_finance"
-        android:title="Finance"
         android:icon="@drawable/ic_finance"
-        android:checkable="true"/>
+        android:title="Finance" />
 
     <item
         android:id="@+id/nav_wellness"
-        android:title="Wellness"
         android:icon="@drawable/ic_wellness"
-        android:checkable="true"/>
-
-    <item
-        android:id="@+id/nav_analytics"
-        android:title="Analytics"
-        android:icon="@drawable/ic_analytics"
-        android:checkable="true"/>
+        android:title="Wellness" />
 
     <item
         android:id="@+id/nav_ai"
-        android:title="AI Assistant"
         android:icon="@drawable/ic_ai"
-        android:checkable="true"/>
+        android:title="AI" />
+
 </menu>

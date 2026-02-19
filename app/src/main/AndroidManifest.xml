@@ -8,6 +8,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
+        android:usesCleartextTraffic="true"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -28,15 +29,19 @@
         </activity>
 
         <!-- Bottom Navigation Screens -->
-        <activity android:name=".ui.screens.details.DetailsActivity" />
-        <activity android:name=".ui.screens.home.DashboardActivity" />
-        <activity android:name=".ui.screens.productivity.FinanceActivity" />
-        <activity android:name=".ui.screens.productivity.TasksActivity" />
-        <activity android:name=".ui.screens.profile.ProfileActivity" />
-        <activity android:name=".ui.screens.settings.SettingsActivity" />
-        <activity android:name=".ui.screens.AIAssistantActivity" />
-        <activity android:name=".ui.screens.health_insights.WellnessActivity" />
-        <activity android:name=".ui.screens.health_insights.AnalyticsActivity" />
-        <activity android:name="com.example.pmis_android_studio.login.LoginActivity" />
+        <activity android:name=".ui.screens.details.DetailsActivity"  android:theme="@style/NoAnimationTheme"  />
+        <activity android:name=".ui.screens.home.DashboardActivity" android:theme="@style/NoAnimationTheme" />
+        <activity android:name=".ui.screens.productivity.FinanceActivity" android:theme="@style/NoAnimationTheme" />
+        <activity android:name=".ui.screens.productivity.TasksActivity" android:theme="@style/NoAnimationTheme" />
+        <activity android:name=".ui.screens.profile.ProfileActivity" android:theme="@style/NoAnimationTheme" />
+        <activity android:name=".ui.screens.settings.SettingsActivity" android:theme="@style/NoAnimationTheme" />
+        <activity android:name=".ui.screens.AIAssistantActivity" android:theme="@style/NoAnimationTheme" />
+        <activity android:name=".ui.screens.health_insights.WellnessActivity" android:theme="@style/NoAnimationTheme" />
+        <activity android:name=".ui.screens.health_insights.AnalyticsActivity" android:theme="@style/NoAnimationTheme" />
+        <activity android:name="com.example.pmis_android_studio.login.LoginActivity" android:theme="@style/NoAnimationTheme" />
+        <activity android:name=".MainActivity" />
+        <activity android:name=".AddTaskActivity" />
+        <activity android:name=".LogExpenseActivity" />
+        <activity android:name=".LogWellnessActivity" />
     </application>
 </manifest>
