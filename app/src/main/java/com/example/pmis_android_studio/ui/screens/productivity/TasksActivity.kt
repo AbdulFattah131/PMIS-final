@@ -42,6 +42,11 @@ class TasksActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tasks)
 
+        // Toolbar
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        setSupportActionBar(toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(false) // No back arrow on main screens
+
         database = DatabaseProvider.getDatabase(this)
 
         // register launcher to get result from AddTaskActivity
@@ -52,10 +57,6 @@ class TasksActivity : AppCompatActivity() {
                 Toast.makeText(this, "Task added", Toast.LENGTH_SHORT).show()
             }
         }
-
-        // Toolbar
-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
-        setSupportActionBar(toolbar)
 
         // RecyclerView
         rvTasks = findViewById(R.id.rvTasks)
@@ -104,31 +105,41 @@ class TasksActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when(item.itemId){
             R.id.menu_main -> {
-                startActivity(Intent(this, MainActivity::class.java))
+                openMainScreen(MainActivity::class.java)
                 true
             }
             R.id.menu_analytics -> {
-                startActivity(Intent(this, AnalyticsActivity::class.java))
+                openMainScreen(AnalyticsActivity::class.java)
                 true
             }
             R.id.menu_profile -> {
-                startActivity(Intent(this, ProfileActivity::class.java))
+                openNonMainScreen(ProfileActivity::class.java)
                 true
             }
             R.id.menu_settings -> {
-                startActivity(Intent(this, SettingsActivity::class.java))
+                openNonMainScreen(SettingsActivity::class.java)
                 true
             }
             R.id.menu_login -> {
-                startActivity(Intent(this, LoginActivity::class.java))
+                openNonMainScreen(LoginActivity::class.java)
                 true
             }
             R.id.menu_details -> {
-                startActivity(Intent(this, DetailsActivity::class.java))
+                openNonMainScreen(DetailsActivity::class.java)
                 true
             }
             else -> super.onOptionsItemSelected(item)
         }
+    }
+    private fun openMainScreen(activityClass: Class<*>) {
+        val intent = Intent(this, activityClass)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+        startActivity(intent)
+        finish()
+    }
+    private fun openNonMainScreen(activityClass: Class<*>) {
+        val intent = Intent(this, activityClass)
+        startActivity(intent)
     }
     override fun onResume() {
         super.onResume()
